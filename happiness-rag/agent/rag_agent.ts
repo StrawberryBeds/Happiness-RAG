@@ -1,5 +1,4 @@
 import 'dotenv/config';
-// @ts-expect-error Node.js type definitions are not configured in this project.
 import { readFileSync } from 'node:fs';
 import { Document } from '@langchain/core/documents';
 import { PDFParse } from 'pdf-parse';
