@@ -1,4 +1,6 @@
 import 'dotenv/config';
+// @ts-expect-error Node.js type definitions are not configured in this project.
+import { readFileSync } from 'node:fs';
 import { Document } from '@langchain/core/documents';
 import { PDFParse } from 'pdf-parse';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
@@ -11,8 +13,6 @@ import { MemorySaver } from '@langchain/langgraph';
 // 1. Load the PDF: one page -> one Document, metadata kept for citations.
 //    (Current tutorial API; older examples use PDFLoader from @langchain/community. Don't mix the two.)
 async function loadPdfPages(filePath: string): Promise<Document[]> {
-  const fsModule = 'node:fs';
-  const { readFileSync } = await import(fsModule);
   const parser = new PDFParse({ data: new Uint8Array(readFileSync(filePath)) });
   try {
     const { pages } = await parser.getText();
