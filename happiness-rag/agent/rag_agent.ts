@@ -47,9 +47,20 @@ const retrievePdf = createRetrieverTool(retriever, {
     "Search and return passages from the Happiness PDF. Use this for any question about the document's content.",
 });
 
-// 4. Mistral chat model. Check your console for the exact model names available to your key.
-const llm = new ChatMistralAI({
-  model: 'mistral-large-latest',
+// 4. Mistral chat model.
+// Small 4 with reasoning disabled avoids the thinking-block replay bug in
+// @langchain/mistralai 1.2.2 (langchain-ai/langchainjs issue #11751).
+class ChatMistralNoReasoning extends ChatMistralAI {
+  invocationParams(options?: this['ParsedCallOptions']) {
+    return {
+      ...super.invocationParams(options),
+      reasoningEffort: 'none' as const,
+    };
+  }
+}
+
+const llm = new ChatMistralNoReasoning({
+  model: 'mistral-small-2603',
   temperature: 0,
 });
 
