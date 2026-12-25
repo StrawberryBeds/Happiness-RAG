@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "happiness_rag": "./agent/rag_agent.ts:default"
+  },
+  "env": ".env"
+}
