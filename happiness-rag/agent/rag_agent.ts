@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
+// import { PDFLoader } from '@langchain/document_loaders/fs/pdf';
 import { Document } from '@langchain/core/documents';
 import { PDFParse } from 'pdf-parse';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
@@ -9,26 +10,44 @@ import { MistralAIEmbeddings, ChatMistralAI } from '@langchain/mistralai';
 import { createAgent } from 'langchain';
 import { MemorySaver } from '@langchain/langgraph';
 
-// 1. Load the PDF: one page -> one Document, metadata kept for citations.
-//    (Current tutorial API; older examples use PDFLoader from @langchain/community. Don't mix the two.)
-async function loadPdfPages(filePath: string): Promise<Document[]> {
-  const parser = new PDFParse({ data: new Uint8Array(readFileSync(filePath)) });
-  try {
-    const { pages } = await parser.getText();
-    return pages.map(
-      (page) =>
-        new Document({
-          pageContent: page.text,
-          metadata: { source: filePath, page: page.num - 1 },
-        })
-    );
-  } finally {
-    await parser.destroy();
+const corpusPaths = [
+  './corpus/colour_of_race.pdf',
+  './corpus/convenience_store_woman_review.pdf',
+  './corpus/fear_of_happiness.pdf',
+  './corpus/happiness_index.pdf',
+  './corpus/sonnet_10_i_have_sought_happiness.pdf',
+  './corpus/the_trickle-down_theory_of_happiness.pdf',
+  './corpus/the_work_of_happiness.pdf',
+];
+
+async function loadCorpusDocs(
+  docPaths: string[] = corpusPaths
+): Promise<Document[]> {
+  const documents: Document[] = [];
+  for (const path of docPaths) {
+    const parser = new PDFParse({
+      data: new Uint8Array(readFileSync(path)),
+    });
+    try {
+      const { pages } = await parser.getText();
+      documents.push(
+        ...pages.map(
+          (page) =>
+            new Document({
+              pageContent: page.text,
+              metadata: { source: path, page: page.num - 1 },
+            })
+        )
+      );
+    } finally {
+      await parser.destroy();
+    }
   }
+  return documents;
 }
 
 // 2. Split, embed with Mistral, index in memory.
-const docs = await loadPdfPages('./corpus/happiness.pdf');
+const docs = await loadCorpusDocs();
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 1000,
   chunkOverlap: 200,
@@ -42,9 +61,9 @@ await vectorStore.addDocuments(chunks);
 // 3. Retriever tool: the PDF replaces the course's SQL database.
 const retriever = vectorStore.asRetriever({ k: 4 });
 const retrievePdf = createRetrieverTool(retriever, {
-  name: 'retrieve_happiness_pdf',
+  name: 'retrieve_happiness_corpus',
   description:
-    "Search and return passages from the Happiness PDF. Use this for any question about the document's content.",
+    "Search and return passages from the Happiness corpus. Use this for any question about the document's content.",
 });
 
 // 4. Mistral chat model.
@@ -70,7 +89,7 @@ const agent = createAgent({
   tools: [retrievePdf],
   systemPrompt: `You are a careful guide to a single PDF document.
 Rules:
-- Call retrieve_happiness_pdf before answering any question about the document.
+- Call retrieve_happiness_corpus before answering any question about the documents.
 - Base every answer only on the returned passages. If the document does not contain the answer, say so.
 - After each claim, cite the page number from the passage metadata.`,
   checkpointer: new MemorySaver(),
