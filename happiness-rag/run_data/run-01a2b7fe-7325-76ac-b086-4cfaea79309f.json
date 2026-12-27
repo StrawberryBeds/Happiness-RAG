@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "messages": [
+      {
+        "additional_kwargs": {},
+        "content": [
+          {
+            "text": "That's everything in the corpus - 15 items. Why do you think your earlier answers were incomplete?",
+            "type": "text"
+          }
+        ],
+        "id": "01a2b7fe-7300-7702-936d-d41ada72308b",
+        "response_metadata": {},
+        "type": "human"
+      }
+    ]
+  },
+  "metadata": {
+    "LANGGRAPH_API_URL": "http://localhost:2024",
+    "LANGSMITH_GATEWAY": "false",
+    "LANGSMITH_TRACING": "true",
+    "assistant_id": "84e73d58-ca86-5a5c-b7c1-61bd0426d22e",
+    "created_by": "system",
+    "from_studio": true,
+    "graph_id": "happiness_rag",
+    "langgraph_api_url": "http://localhost:2024",
+    "langgraph_host": "self-hosted",
+    "langgraph_plan": "developer",
+    "langgraph_version": "1.8.2",
+    "ls_agent_type": "root",
+    "ls_integration": "langchain_create_agent",
+    "ls_run_depth": 0,
+    "run_attempt": 1,
+    "run_id": "01a2b7fe-7325-76ac-b086-4cfaea79309f",
+    "thread_id": "01a2b7f2-7bd1-749f-baba-650f18dd1fcd",
+    "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "x-mda-channel": "studio",
+    "x-user-id": "679a2ea0-8cf8-4ad6-a29c-4891e84d111d"
+  },
+  "langsmith": {
+    "organization": {
+      "name": "Personal",
+      "id": "01a2a43c-6130-7592-be26-68467dd17454"
+    },
+    "workspace": {
+      "name": "Workspace 1",
+      "id": "f378ccc0-40e8-4302-9e90-d325f32c5887"
+    },
+    "tracing_project": {
+      "id": "01a2add5-847f-7d18-9bd2-1580ce66b99c",
+      "name": "happiness-rag-local"
+    }
+  }
+}
