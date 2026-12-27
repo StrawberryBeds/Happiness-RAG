@@ -1,0 +1,187 @@
+{
+  "inputs": {
+    "messages": [
+      {
+        "content": "Can you explain the meta_data please.",
+        "type": "human"
+      }
+    ]
+  },
+  "outputs": {
+    "messages": [
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "HumanMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "Hello! What can you tell me?\n",
+          "id": "18ddcc4d-e66b-5273-a42e-f9cd96f026b6",
+          "response_metadata": {}
+        },
+        "lc": 1,
+        "type": "constructor"
+      },
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "AIMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "Hello! I can help you explore a corpus of documents about **Happiness**. I can answer questions, summarize findings, or provide insights based on the documents I retrieve.\n\nAsk me anything about happiness—its definitions, factors, studies, theories, or practical advice—and I’ll search the corpus for relevant passages. I’ll always cite the sources (PDFs or metadata) for the information I provide.\n\nWhat would you like to know? 😊",
+          "id": "run-01a2b77c-1921-732f-8b3a-ab52c7eef7b6",
+          "invalid_tool_calls": [],
+          "name": "model",
+          "response_metadata": {},
+          "tool_calls": [],
+          "usage_metadata": {
+            "input_token_details": {},
+            "input_tokens": 209,
+            "output_token_details": {},
+            "output_tokens": 92,
+            "total_tokens": 301
+          }
+        },
+        "lc": 1,
+        "type": "constructor"
+      },
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "HumanMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "Can you explain the meta_data please.",
+          "id": "7250b4b5-9ec7-5749-9230-583b4960c0cb",
+          "response_metadata": {}
+        },
+        "lc": 1,
+        "type": "constructor"
+      },
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "AIMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "",
+          "id": "run-01a2b77c-f719-74eb-8a6e-0172c0da1e03",
+          "invalid_tool_calls": [],
+          "name": "model",
+          "response_metadata": {},
+          "tool_calls": [
+            {
+              "args": {
+                "query": "meta_data"
+              },
+              "id": "nbj7FcL0B",
+              "name": "retrieve_happiness_corpus",
+              "type": "tool_call"
+            }
+          ],
+          "usage_metadata": {
+            "input_tokens": 311,
+            "output_tokens": 18,
+            "total_tokens": 329
+          }
+        },
+        "lc": 1,
+        "type": "constructor"
+      },
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "ToolMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "id: 6\ntitle: Happiness Index\ncreator: Melanie Tafejian\ndiscipline: Literature / Poetry\ningested_form: Webpage derived PDF\noriginal_form: Poem\ningest_phase: Phase 1\nchunking_form: lyric_poetry\nepistemic_genre: Creative / Expressive\nprovenance: Poetry Foundation\nsource_url: https://www.poetryfoundation.org/poetrymagazine/poems/162289/happiness-index\nlanguage: English\nfile_name: corpus/happiness_index.pdf\nnotes: null\n\nid: 3\ntitle: Convenience Store Woman by Sayaka Murata review – sublimely weird\ncreator: Julie Myerson (reviewer); Sayaka Murata (author)\ndiscipline: Journalism / Literary Criticism\ningested_form: Webpage derived PDF\noriginal_form: Book review\ningest_phase: Phase 0\nchunking_form: prose_non_fiction\nepistemic_genre: Non-fiction / Critical Review\nprovenance: The Guardian\nsource_url: https://www.theguardian.com/books/2018/aug/07/convenience-store-woman-sayaka-murata-review\nlanguage: English\nfile_name: corpus/convenience_store_woman_review.pdf\nnotes: null\n\nHappiness Index\nBY MELANIE TAFE JIAN\nTo Armenag Arekian\nSource: Poetry (April 2024)\nYour children are always grinning, doing backflips,\nscaling trees in the black-and-white photos. I wonder\nhow they lived in so much joy knowing\nthe way the world can swallow a person.\nCould you have imagined it then?\nFive years in a cell,\nyou were fed bread and little else.\nI call to you from a place where bodies\nslip through hands like loose grain.\nI think of your wife alone,\nhow she ironed collars for men in town.\nShe stitched them and starched them, carted them\nin a wheelbarrow. Last month Mary Lou and I\nbraided choreg—sprinkled with nigella seeds.\nI don’t know if it was the right way.\nI believed only what the computer told me\nand it rose under soft towels all night.\nThose years in prison, whose words did you turn to?\nI grasp for yours, but they are lost.\nOne script shrouded in another.\nWhy did they hold you and then release you;\nthe poets being such a burden\nand you the enemy after all? Did you\n\nid: 23\ntitle: The Work of Happiness\ncreator: May Sarton\ndiscipline: Literature / Poetry\ningested_form: Webpage derived PDF\noriginal_form: Poem\ningest_phase: Phase 1\nchunking_form: lyric_poetry\nepistemic_genre: Creative / Expressive\nprovenance: Poetry Foundation\nsource_url: https://www.poetryfoundation.org/poems/58678/the-work-of-happiness\nlanguage: English\nfile_name: corpus/the_work_of_happiness.pdf\nnotes: null",
+          "id": "run-01a2b77c-fef1-74cb-be59-af5b91d1f0bf-tool-nbj7FcL0B",
+          "metadata": {
+            "versions": {
+              "@langchain/core": "1.5.7"
+            }
+          },
+          "name": "retrieve_happiness_corpus",
+          "response_metadata": {},
+          "status": "success",
+          "tool_call_id": "nbj7FcL0B"
+        },
+        "lc": 1,
+        "type": "constructor"
+      },
+      {
+        "id": [
+          "langchain_core",
+          "messages",
+          "AIMessage"
+        ],
+        "kwargs": {
+          "additional_kwargs": {},
+          "content": "Here’s an explanation of the **metadata** structure and fields used in the corpus of documents about **Happiness**:\n\n---\n\n### **Metadata Fields and Their Meanings**\n1. **id**:\n   - A unique identifier for each document in the corpus.\n\n2. **title**:\n   - The title of the document or work.\n\n3. **creator**:\n   - The author, poet, or creator of the work. For reviews or articles, this may include the reviewer or journalist.\n\n4. **discipline**:\n   - The field or category the work belongs to, such as:\n     - *Literature / Poetry*\n     - *Journalism / Literary Criticism*\n     - *Psychology / Philosophy* (if applicable)\n\n5. **ingested_form**:\n   - The format in which the document was ingested into the corpus, such as:\n     - *Webpage derived PDF* (e.g., a PDF created from a webpage)\n     - *Scanned PDF* (if applicable)\n     - *Plain text* (if applicable)\n\n6. **original_form**:\n   - The original format of the work before it was converted to a PDF or ingested, such as:\n     - *Poem*\n     - *Book review*\n     - *Article*\n     - *Essay*\n\n7. **ingest_phase**:\n   - The phase in which the document was ingested into the corpus, such as:\n     - *Phase 0* (initial ingestion)\n     - *Phase 1* (subsequent processing)\n\n8. **chunking_form**:\n   - How the document was divided or structured for analysis, such as:\n     - *lyric_poetry* (for poems)\n     - *prose_non_fiction* (for non-fiction prose)\n     - *paragraphs* (if applicable)\n\n9. **epistemic_genre**:\n   - The genre or type of knowledge the work represents, such as:\n     - *Creative / Expressive* (e.g., poetry)\n     - *Non-fiction / Critical Review* (e.g., book reviews)\n     - *Analytical* (if applicable)\n\n10. **provenance**:\n    - The source or origin of the document, such as:\n      - *Poetry Foundation* (for poems)\n      - *The Guardian* (for articles or reviews)\n      - *Publisher* (if applicable)\n\n11. **source_url**:\n    - The URL where the original document or work can be found online.\n\n12. **language**:\n    - The language the document is written in, such as *English*.\n\n13. **file_name**:\n    - The name of the file in the corpus where the document is stored.\n\n14. **notes**:\n    - Additional notes or comments about the document (often *null* if no notes are provided).\n\n---\n\n### **Example Metadata Breakdown**\nFor the document titled **\"Happiness Index\"** by Melanie Tafejian:\n- **id**: 6\n- **title**: Happiness Index\n- **creator**: Melanie Tafejian\n- **discipline**: Literature / Poetry\n- **ingested_form**: Webpage derived PDF\n- **original_form**: Poem\n- **ingest_phase**: Phase 1\n- **chunking_form**: lyric_poetry\n- **epistemic_genre**: Creative / Expressive\n- **provenance**: Poetry Foundation\n- **source_url**: [Poetry Foundation Link](https://www.poetryfoundation.org/poetrymagazine/poems/162289/happiness-index)\n- **language**: English\n- **file_name**: corpus/happiness_index.pdf\n- **notes**: null\n\nThis metadata helps organize and contextualize the documents in the corpus, making it easier to search, analyze, and cite them.\n\n---",
+          "id": "run-01a2b77d-01d0-7527-979d-c6a37a506210",
+          "invalid_tool_calls": [],
+          "name": "model",
+          "response_metadata": {},
+          "tool_calls": [],
+          "usage_metadata": {
+            "input_token_details": {},
+            "input_tokens": 999,
+            "output_token_details": {},
+            "output_tokens": 793,
+            "total_tokens": 1792
+          }
+        },
+        "lc": 1,
+        "type": "constructor"
+      }
+    ]
+  },
+  "metadata": {
+    "LANGGRAPH_API_URL": "http://localhost:2024",
+    "LANGSMITH_GATEWAY": "false",
+    "LANGSMITH_TRACING": "true",
+    "assistant_id": "84e73d58-ca86-5a5c-b7c1-61bd0426d22e",
+    "checkpoint_id": "1f201f17-4cc9-6f60-8001-8ab9a32855e7",
+    "created_by": "system",
+    "from_studio": true,
+    "graph_id": "happiness_rag",
+    "langgraph_api_url": "http://localhost:2024",
+    "langgraph_host": "self-hosted",
+    "langgraph_plan": "developer",
+    "langgraph_version": "1.8.2",
+    "ls_agent_type": "root",
+    "ls_integration": "langchain_create_agent",
+    "ls_run_depth": 0,
+    "run_attempt": 1,
+    "run_id": "01a2b77c-f6d8-7424-bb6e-57740bcb80df",
+    "thread_id": "01a2b77c-18ce-7138-b0ab-e4ae688149e8",
+    "thread_ts": "1f201f17-4cc9-6f60-8001-8ab9a32855e7",
+    "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "x-mda-channel": "studio",
+    "x-user-id": "679a2ea0-8cf8-4ad6-a29c-4891e84d111d"
+  },
+  "langsmith": {
+    "organization": {
+      "name": "Personal",
+      "id": "01a2a43c-6130-7592-be26-68467dd17454"
+    },
+    "workspace": {
+      "name": "Workspace 1",
+      "id": "f378ccc0-40e8-4302-9e90-d325f32c5887"
+    },
+    "tracing_project": {
+      "id": "01a2add5-847f-7d18-9bd2-1580ce66b99c",
+      "name": "happiness-rag-local"
+    }
+  }
+}

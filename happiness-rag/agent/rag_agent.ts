@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
-// import { PDFLoader } from '@langchain/document_loaders/fs/pdf';
 import { Document } from '@langchain/core/documents';
 import { PDFParse } from 'pdf-parse';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
@@ -10,7 +9,9 @@ import { MistralAIEmbeddings, ChatMistralAI } from '@langchain/mistralai';
 import { createAgent } from 'langchain';
 import { MemorySaver } from '@langchain/langgraph';
 
-const corpusPaths = [
+const corpusJSON = './corpus/library_metadata_0_1.json';
+
+const corpusPDFs = [
   './corpus/colour_of_race.pdf',
   './corpus/convenience_store_woman_review.pdf',
   './corpus/fear_of_happiness.pdf',
@@ -21,7 +22,7 @@ const corpusPaths = [
 ];
 
 async function loadCorpusDocs(
-  docPaths: string[] = corpusPaths
+  docPaths: string[] = corpusPDFs
 ): Promise<Document[]> {
   const documents: Document[] = [];
   for (const path of docPaths) {
@@ -46,8 +47,43 @@ async function loadCorpusDocs(
   return documents;
 }
 
+function loadCorpusMetadata(jsonPath: string = corpusJSON): Document[] {
+  const records: unknown = JSON.parse(readFileSync(jsonPath, 'utf8'));
+  if (!Array.isArray(records)) {
+    throw new TypeError(`Expected an array of metadata records in ${jsonPath}`);
+  }
+
+  return records.map((record: unknown, index: number) => {
+    if (
+      typeof record !== 'object' ||
+      record === null ||
+      Array.isArray(record)
+    ) {
+      throw new TypeError(
+        `Expected metadata record ${index + 1} in ${jsonPath} to be an object`
+      );
+    }
+
+    const fields = Object.entries(record as Record<string, unknown>);
+    const title = fields.find(([key]) => key === 'title')?.[1];
+    return new Document({
+      pageContent: fields
+        .map(
+          ([key, value]) =>
+            `${key}: ${typeof value === 'string' ? value : (JSON.stringify(value) ?? 'null')}`
+        )
+        .join('\n'),
+      metadata: {
+        source: jsonPath,
+        record: index + 1,
+        ...(typeof title === 'string' ? { title } : {}),
+      },
+    });
+  });
+}
+
 // 2. Split, embed with Mistral, index in memory.
-const docs = await loadCorpusDocs();
+const docs = [...(await loadCorpusDocs()), ...loadCorpusMetadata()];
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 1000,
   chunkOverlap: 200,
@@ -58,12 +94,12 @@ const embeddings = new MistralAIEmbeddings({ model: 'mistral-embed' });
 const vectorStore = new MemoryVectorStore(embeddings);
 await vectorStore.addDocuments(chunks);
 
-// 3. Retriever tool: the PDF replaces the course's SQL database.
+// 3. Retriever tool for the PDF and metadata documents.
 const retriever = vectorStore.asRetriever({ k: 4 });
-const retrievePdf = createRetrieverTool(retriever, {
+const retrieveCorpus = createRetrieverTool(retriever, {
   name: 'retrieve_happiness_corpus',
   description:
-    "Search and return passages from the Happiness corpus. Use this for any question about the document's content.",
+    'Search the Happiness PDFs and their library metadata for relevant passages.',
 });
 
 // 4. Mistral chat model.
@@ -86,12 +122,12 @@ const llm = new ChatMistralNoReasoning({
 // 5. Agent: same wiring as the course's sql_agent2.ts (default export + checkpointer = Studio works).
 const agent = createAgent({
   model: llm,
-  tools: [retrievePdf],
-  systemPrompt: `You are a careful guide to a single PDF document.
+  tools: [retrieveCorpus],
+  systemPrompt: `You are a careful guide to a corpus of documents about Happiness.
 Rules:
 - Call retrieve_happiness_corpus before answering any question about the documents.
 - Base every answer only on the returned passages. If the document does not contain the answer, say so.
-- After each claim, cite the page number from the passage metadata.`,
+- Cite the PDF source and page when available; cite JSON metadata by title or file name.`,
   checkpointer: new MemorySaver(),
 });
 
