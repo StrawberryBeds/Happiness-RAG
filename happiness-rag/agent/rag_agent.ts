@@ -19,6 +19,7 @@ const corpusPDFs = [
   './corpus/sonnet_10_i_have_sought_happiness.pdf',
   './corpus/the_trickle-down_theory_of_happiness.pdf',
   './corpus/the_work_of_happiness.pdf',
+  './corpus/happy_lyrics.pdf',
   './corpus/catechism_of_the_catholic _church_3_1_2_-_our_vocation_to_beatitude_-_III_christian_beatitude.pdf',
   './corpus/catechism_of_the_Catholic_Church_3_1_2 - our_vocation_to_beatitude-_the_desire_for_happiness.pdf',
   './corpus/catechism_of_the_catholic_church_3_1_2_-_our_vocation_to_beatitude_in_brief.pdf',
