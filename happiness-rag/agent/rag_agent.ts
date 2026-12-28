@@ -120,7 +120,9 @@ async function buildVerifiedChunks(
           };
 
           // Deterministic ID prevents duplicates in pgvector on restart
-          const deterministicId = `${fileName}::p${pageNum}::c${chunkIndex}::${sha256.slice(0, 8)}`;
+          const key = `${fileName}::p${pageNum}::c${chunkIndex}::${sha256}`;
+          const h = createHash('sha256').update(key).digest('hex');
+          const deterministicId = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
           allChunks.push(chunk);
           allIds.push(deterministicId);
         });
@@ -151,7 +153,20 @@ const vectorStore = await PGVectorStore.initialize(embeddings, {
 });
 
 const { chunks, ids } = await buildVerifiedChunks();
-await vectorStore.addDocuments(chunks, { ids });
+// await vectorStore.addDocuments(chunks, { ids });
+const { rows } = await vectorStore.pool.query(
+  'SELECT id::text FROM happiness_corpus WHERE id = ANY($1::uuid[])',
+  [ids]
+);
+const existing = new Set(rows.map((r) => r.id));
+const fresh = ids.flatMap((id, i) => (existing.has(id) ? [] : [i]));
+
+if (fresh.length > 0) {
+  await vectorStore.addDocuments(
+    fresh.map((i) => chunks[i]),
+    { ids: fresh.map((i) => ids[i]) }
+  );
+}
 
 // 4. Custom retriever tool that exposes full manifest metadata + deterministic sorting
 const retrieveCorpus = tool(
